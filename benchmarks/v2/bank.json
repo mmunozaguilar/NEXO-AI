@@ -1,0 +1,1302 @@
+[
+  {
+    "question": "¿Qué restricción existe durante una reparación y cómo se autoriza una excepción?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/cobalt-deploy.md",
+        "line": 21,
+        "text": "No rollout may begin while a repair is active; emergency patch requires a written bypass decision."
+      }
+    ],
+    "id": 1
+  },
+  {
+    "question": "What schedule and recovery-time objective apply to Granite backups?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/granite-db.md",
+        "line": 15,
+        "text": "A full backup is weekly, incremental every 4 hours. Restore objective is 90 minutes."
+      }
+    ],
+    "id": 2
+  },
+  {
+    "question": "Compare cómo se trata un timeout en Helios con la terminación de tareas en Iris.",
+    "category": "cross",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/helios-testing.md",
+        "line": 12,
+        "text": "An empty response counts as zero, even when the harness timed out; no missing rows are excluded."
+      },
+      {
+        "file": "benchmarks/v2/corpus/iris-scheduler.md",
+        "line": 24,
+        "text": "Send TERM first, wait 9 seconds, then escalate only to the same verified process group."
+      }
+    ],
+    "id": 3
+  },
+  {
+    "question": "Para una solicitud de borrado durante compactación, ¿qué límites de tiempo y preservación deben respetarse?",
+    "category": "multi",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/delta-retention.md",
+        "line": 9,
+        "text": "Deletion requests are applied within 9 business days; legal hold suspends only the affected record."
+      },
+      {
+        "file": "benchmarks/v2/corpus/delta-retention.md",
+        "line": 18,
+        "text": "Compaction may merge immutable partitions, but must preserve tombstones until all replicas checkpoint."
+      }
+    ],
+    "id": 4
+  },
+  {
+    "question": "What check detects modifications after the Helios test was frozen?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/helios-testing.md",
+        "line": 21,
+        "text": "Test questions and gold answers are hashed before execution; any later edits invalidate blind status."
+      }
+    ],
+    "id": 5
+  },
+  {
+    "question": "¿Qué secuencia usa Cobalt para migraciones y qué compatibilidad temporal exige?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/cobalt-deploy.md",
+        "line": 12,
+        "text": "Migration is expand then contract. Old readers must support the new nullable column for at least 48 hours."
+      }
+    ],
+    "id": 6
+  },
+  {
+    "question": "Compare la caducidad de la reserva exclusiva Ember y los límites de sesiones Faro; detalle los tiempos.",
+    "category": "cross",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/ember-gpu.md",
+        "line": 18,
+        "text": "One exclusive GPU owner at a time; the lock expires after 12 minutes unless renewed."
+      },
+      {
+        "file": "benchmarks/v2/corpus/faro-access.md",
+        "line": 6,
+        "text": "Faro access sessions expire after 22 minutes idle or 6 hours absolute, whichever occurs first."
+      }
+    ],
+    "id": 7
+  },
+  {
+    "question": "¿Qué duración tiene la invisibilidad de un mensaje y cómo se mantiene durante trabajo activo?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/brisa-queue.md",
+        "line": 15,
+        "text": "Visibility lease is 75 seconds and renews every 25 seconds while a worker is active."
+      }
+    ],
+    "id": 8
+  },
+  {
+    "question": "What is the Iris timeout shutdown sequence?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/iris-scheduler.md",
+        "line": 24,
+        "text": "Send TERM first, wait 9 seconds, then escalate only to the same verified process group."
+      }
+    ],
+    "id": 9
+  },
+  {
+    "question": "What are the hot and cold retention periods in Delta?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/delta-retention.md",
+        "line": 6,
+        "text": "Delta retains hot events for 14 days and cold encrypted snapshots for 180 days."
+      }
+    ],
+    "id": 10
+  },
+  {
+    "question": "What canonicalization precedes the Aurora hash, and which transformation is prohibited?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/aurora-cache.md",
+        "line": 15,
+        "text": "Keys are normalized with Unicode NFC before SHA-256. Do not lower-case customer identifiers."
+      }
+    ],
+    "id": 11
+  },
+  {
+    "question": "Which latency percentiles and overheads are included?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/helios-testing.md",
+        "line": 15,
+        "text": "Report median and p95 request latency including parsing, retries and validation."
+      }
+    ],
+    "id": 12
+  },
+  {
+    "question": "¿Cuál es el umbral y la duración de la alerta de memoria, y qué no debe hacer el operador?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/aurora-cache.md",
+        "line": 27,
+        "text": "The memory alarm is 720 MiB sustained for 20 seconds; the alarm alone never flushes the cache."
+      }
+    ],
+    "id": 13
+  },
+  {
+    "question": "What limits apply to Faro recovery codes?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/faro-access.md",
+        "line": 15,
+        "text": "Recovery uses a one-time code, expires in 8 minutes and cannot be reused after success."
+      }
+    ],
+    "id": 14
+  },
+  {
+    "question": "Compare los reintentos de transacciones Granite con cómo puntúa Helios un timeout.",
+    "category": "cross",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/granite-db.md",
+        "line": 18,
+        "text": "Retry serialization failures at most twice with random delays of 20–80 ms, using a fresh transaction."
+      },
+      {
+        "file": "benchmarks/v2/corpus/helios-testing.md",
+        "line": 12,
+        "text": "An empty response counts as zero, even when the harness timed out; no missing rows are excluded."
+      }
+    ],
+    "id": 15
+  },
+  {
+    "question": "¿Cuál es la etapa inicial del despliegue Cobalt y cuándo avanza?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/cobalt-deploy.md",
+        "line": 6,
+        "text": "Cobalt starts at 3% traffic for 11 minutes, then advances to 25% only after health gates pass."
+      }
+    ],
+    "id": 16
+  },
+  {
+    "question": "¿Qué garantía de entrega ofrece Brisa y durante cuánto tiempo conserva la deduplicación?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/brisa-queue.md",
+        "line": 6,
+        "text": "Brisa uses at-least-once delivery, with deduplication by event_id for 18 hours."
+      }
+    ],
+    "id": 17
+  },
+  {
+    "question": "¿Qué ocurre con las sesiones vigentes al retirar un rol?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/faro-access.md",
+        "line": 21,
+        "text": "Role removal invalidates active sessions within 40 seconds; do not wait for idle expiry."
+      }
+    ],
+    "id": 18
+  },
+  {
+    "question": "How many objects and which tiers are included in the restoration test?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/delta-retention.md",
+        "line": 24,
+        "text": "Quarterly restoration samples 37 randomly chosen objects across all storage tiers."
+      }
+    ],
+    "id": 19
+  },
+  {
+    "question": "¿Qué precisión usa la caché KV del caso Ember y qué límite tiene la afirmación?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/ember-gpu.md",
+        "line": 21,
+        "text": "KV cache uses 6-bit values in this synthetic configuration. The claim is not transferable to another model."
+      }
+    ],
+    "id": 20
+  },
+  {
+    "question": "¿Cómo se representa un código fiscal ausente y qué debe distinguir la migración?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/granite-db.md",
+        "line": 27,
+        "text": "A missing tax code is NULL, not an empty string; migration must distinguish both existing forms."
+      }
+    ],
+    "id": 21
+  },
+  {
+    "question": "List the Brisa retry schedule and the final failure behavior.",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/brisa-queue.md",
+        "line": 9,
+        "text": "Retry delays are 2, 7, 19 and 43 seconds; fifth failure enters the dead-letter queue."
+      }
+    ],
+    "id": 22
+  },
+  {
+    "question": "¿Cómo se combina el aislamiento de reservas con el invariante de inventario Granite?",
+    "category": "multi",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/granite-db.md",
+        "line": 6,
+        "text": "Granite uses serializable transactions for inventory reservations; read-only dashboards use snapshot isolation."
+      },
+      {
+        "file": "benchmarks/v2/corpus/granite-db.md",
+        "line": 21,
+        "text": "Inventory quantity cannot go below zero; the invariant is enforced inside the same transaction as reservation."
+      }
+    ],
+    "id": 23
+  },
+  {
+    "question": "Para ejecutar tareas de GPU Iris, ¿qué límites de concurrencia y propiedad del candado se aplican?",
+    "category": "multi",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/iris-scheduler.md",
+        "line": 9,
+        "text": "At most 6 CPU tasks and 1 GPU task may run concurrently; jobs declare resource class."
+      },
+      {
+        "file": "benchmarks/v2/corpus/iris-scheduler.md",
+        "line": 21,
+        "text": "A GPU reservation belongs to its owner, not the client connection. Other owners cannot renew or release it."
+      }
+    ],
+    "id": 24
+  },
+  {
+    "question": "How does Helios separate evaluation from development?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/helios-testing.md",
+        "line": 6,
+        "text": "Helios freezes 60 unseen cases before evaluation; the tuning set is separate and never merged into holdout."
+      }
+    ],
+    "id": 25
+  },
+  {
+    "question": "¿Cuándo se detiene y cuándo se retoma la entrada de tareas?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/brisa-queue.md",
+        "line": 21,
+        "text": "Pause intake above 900 unacknowledged jobs; resume below 630."
+      }
+    ],
+    "id": 26
+  },
+  {
+    "question": "¿Cuándo se genera una alerta crítica de snapshots y qué decisión no es automática?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/delta-retention.md",
+        "line": 27,
+        "text": "A missing snapshot for two daily intervals raises a critical alert; no retention extension is automatic."
+      }
+    ],
+    "id": 27
+  },
+  {
+    "question": "¿Qué constantes de paridad y condiciones de parada exige una prueba Ember?",
+    "category": "multi",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/ember-gpu.md",
+        "line": 15,
+        "text": "Compare same quantization, inputs, sampling seed and context capacity. Any NaN invalidates the run."
+      },
+      {
+        "file": "benchmarks/v2/corpus/ember-gpu.md",
+        "line": 27,
+        "text": "Abort on three consecutive non-finite outputs or a device-lost error; preserve the first failing input."
+      }
+    ],
+    "id": 28
+  },
+  {
+    "question": "¿Cuál es el presupuesto de inferencia Ember y cuánto reserva para otras cargas?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/ember-gpu.md",
+        "line": 6,
+        "text": "Ember caps inference allocation at 12.8 GiB on its 16 GiB test card, leaving 3.2 GiB for other workloads."
+      }
+    ],
+    "id": 29
+  },
+  {
+    "question": "How does Cobalt identify deployment artifacts, and what is insufficient?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/cobalt-deploy.md",
+        "line": 15,
+        "text": "Artifacts are pinned by SHA-256 digest; a mutable tag is not accepted as provenance."
+      }
+    ],
+    "id": 30
+  },
+  {
+    "question": "¿Cuándo recibe un punto completo una prueba Helios?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/helios-testing.md",
+        "line": 9,
+        "text": "Each task scores one only if every required fact matches the source and the unit is correct."
+      }
+    ],
+    "id": 31
+  },
+  {
+    "question": "At what occupancy does Aurora start eviction, and why is the full shard not usable?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/aurora-cache.md",
+        "line": 9,
+        "text": "Shard capacity is 2400 entries; reserve 160 slots for invalidations. Eviction starts at 2240 entries."
+      }
+    ],
+    "id": 32
+  },
+  {
+    "question": "Un trabajador se apaga antes de confirmar. ¿Qué establecen las reglas Ack y Shutdown de Brisa?",
+    "category": "multi",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/brisa-queue.md",
+        "line": 12,
+        "text": "Acknowledge only after the database transaction commits. A timeout is not proof of failure."
+      },
+      {
+        "file": "benchmarks/v2/corpus/brisa-queue.md",
+        "line": 27,
+        "text": "Drain running jobs for 18 seconds. Return unacknowledged jobs to the queue instead of marking success."
+      }
+    ],
+    "id": 33
+  },
+  {
+    "question": "Tras tres errores seguidos, ¿cómo se diferencian las lecturas de las escrituras?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/aurora-cache.md",
+        "line": 18,
+        "text": "After three consecutive upstream errors, Aurora serves an explicitly marked stale value for read-only requests; writes return 503."
+      }
+    ],
+    "id": 34
+  },
+  {
+    "question": "¿Qué aislamientos usa Granite para reservas y para paneles de lectura?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/granite-db.md",
+        "line": 6,
+        "text": "Granite uses serializable transactions for inventory reservations; read-only dashboards use snapshot isolation."
+      }
+    ],
+    "id": 35
+  },
+  {
+    "question": "¿Qué alcance y rotación tienen los tokens de servicio?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/faro-access.md",
+        "line": 12,
+        "text": "Machine tokens are scoped to one service and rotate every 27 days. Never put them in repository history."
+      }
+    ],
+    "id": 36
+  },
+  {
+    "question": "¿En qué instante se confirma un mensaje y qué no puede inferirse de un timeout?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/brisa-queue.md",
+        "line": 12,
+        "text": "Acknowledge only after the database transaction commits. A timeout is not proof of failure."
+      }
+    ],
+    "id": 37
+  },
+  {
+    "question": "¿Cómo se combinan la expiración y la política de error de Aurora para una escritura? Explique ambos límites.",
+    "category": "multi",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/aurora-cache.md",
+        "line": 6,
+        "text": "Aurora entries expire after 45 seconds. Stale reads may last another 12 seconds, but not for billing keys."
+      },
+      {
+        "file": "benchmarks/v2/corpus/aurora-cache.md",
+        "line": 18,
+        "text": "After three consecutive upstream errors, Aurora serves an explicitly marked stale value for read-only requests; writes return 503."
+      }
+    ],
+    "id": 38
+  },
+  {
+    "question": "Compare el identificador idempotente Jade con la normalización de claves Aurora.",
+    "category": "cross",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/jade-pipeline.md",
+        "line": 15,
+        "text": "The result key is source digest plus transform revision; retries never append to an existing result."
+      },
+      {
+        "file": "benchmarks/v2/corpus/aurora-cache.md",
+        "line": 15,
+        "text": "Keys are normalized with Unicode NFC before SHA-256. Do not lower-case customer identifiers."
+      }
+    ],
+    "id": 39
+  },
+  {
+    "question": "Contraste la persistencia de estado Iris al reiniciar con el compromiso atómico de salida Jade.",
+    "category": "cross",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/iris-scheduler.md",
+        "line": 18,
+        "text": "Persist the job state before launch. On restart, reconcile running identifiers against live processes."
+      },
+      {
+        "file": "benchmarks/v2/corpus/jade-pipeline.md",
+        "line": 12,
+        "text": "Write to a temporary file, fsync it, then atomically rename within the same filesystem."
+      }
+    ],
+    "id": 40
+  },
+  {
+    "question": "Which compatibility observations must be recorded before testing another card?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/ember-gpu.md",
+        "line": 24,
+        "text": "Record device vendor, driver version, subgroup capabilities and runtime commit; do not infer support from vendor alone."
+      }
+    ],
+    "id": 41
+  },
+  {
+    "question": "¿Cómo distingue Ember las métricas de rendimiento de kernel y latencia total?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/ember-gpu.md",
+        "line": 12,
+        "text": "Prefill and decode are reported separately. Exclude model load time from kernel throughput, but include it in end-to-end latency."
+      }
+    ],
+    "id": 42
+  },
+  {
+    "question": "¿Cómo delimita Jade la ventana temporal y qué hace con llegadas tardías?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/jade-pipeline.md",
+        "line": 24,
+        "text": "A 15-minute processing window closes at UTC boundaries; late arrivals are stored for the next window."
+      }
+    ],
+    "id": 43
+  },
+  {
+    "question": "What version and input-size gate apply to Jade?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/jade-pipeline.md",
+        "line": 6,
+        "text": "Jade validates manifest_version 3 and rejects input batches larger than 120 MiB."
+      }
+    ],
+    "id": 44
+  },
+  {
+    "question": "¿Cómo se reintenta un error de serialización sin reutilizar la transacción?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/granite-db.md",
+        "line": 18,
+        "text": "Retry serialization failures at most twice with random delays of 20–80 ms, using a fresh transaction."
+      }
+    ],
+    "id": 45
+  },
+  {
+    "question": "What action follows the sustained Ember hotspot threshold, and which action is disallowed?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/ember-gpu.md",
+        "line": 9,
+        "text": "At 86 C hotspot sustained for 15 seconds, reduce batch from 512 to 256; never change voltage automatically."
+      }
+    ],
+    "id": 46
+  },
+  {
+    "question": "Compare la protección frente a trabajo duplicado en Aurora y Brisa: incluya concesión de regeneración y deduplicación.",
+    "category": "cross",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/aurora-cache.md",
+        "line": 12,
+        "text": "A single leader refreshes a missing key under a 350 ms lease. Followers retry once with jitter of 17–31 ms."
+      },
+      {
+        "file": "benchmarks/v2/corpus/brisa-queue.md",
+        "line": 6,
+        "text": "Brisa uses at-least-once delivery, with deduplication by event_id for 18 hours."
+      }
+    ],
+    "id": 47
+  },
+  {
+    "question": "What exact error-rate condition triggers rollback?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/cobalt-deploy.md",
+        "line": 9,
+        "text": "Rollback if error rate exceeds baseline by 0.8 percentage points for four consecutive 1-minute windows."
+      }
+    ],
+    "id": 48
+  },
+  {
+    "question": "¿Qué lote, pausa y límite de replicación tiene el backfill?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/granite-db.md",
+        "line": 12,
+        "text": "Backfill runs in batches of 1800 rows and sleeps 250 ms between batches; pause above 65% replication lag budget."
+      }
+    ],
+    "id": 49
+  },
+  {
+    "question": "¿Qué pasos evitan perder el estado al reiniciar el planificador?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/iris-scheduler.md",
+        "line": 18,
+        "text": "Persist the job state before launch. On restart, reconcile running identifiers against live processes."
+      }
+    ],
+    "id": 50
+  },
+  {
+    "question": "¿Cómo se calcula el indicador de aciertos de Aurora cuando hay respuestas negativas?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/aurora-cache.md",
+        "line": 21,
+        "text": "The cache-hit numerator excludes negative-cache responses. The denominator includes all eligible read lookups."
+      }
+    ],
+    "id": 51
+  },
+  {
+    "question": "How does Jade commit a completed output safely?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/jade-pipeline.md",
+        "line": 12,
+        "text": "Write to a temporary file, fsync it, then atomically rename within the same filesystem."
+      }
+    ],
+    "id": 52
+  },
+  {
+    "question": "¿Cuáles son los criterios de rollback y recuperación de Cobalt? No confunda los umbrales.",
+    "category": "multi",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/cobalt-deploy.md",
+        "line": 9,
+        "text": "Rollback if error rate exceeds baseline by 0.8 percentage points for four consecutive 1-minute windows."
+      },
+      {
+        "file": "benchmarks/v2/corpus/cobalt-deploy.md",
+        "line": 27,
+        "text": "Recovery is confirmed by 10 healthy minutes plus a synthetic write/read round-trip."
+      }
+    ],
+    "id": 53
+  },
+  {
+    "question": "¿Cómo distingue Iris una fecha límite incumplida de una cancelación?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/iris-scheduler.md",
+        "line": 12,
+        "text": "A missed deadline marks the job late, not failed. Cancellation is a separate explicit operation."
+      }
+    ],
+    "id": 54
+  },
+  {
+    "question": "¿Cuál es el plazo de borrado de Delta y qué alcance tiene una retención legal?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/delta-retention.md",
+        "line": 9,
+        "text": "Deletion requests are applied within 9 business days; legal hold suspends only the affected record."
+      }
+    ],
+    "id": 55
+  },
+  {
+    "question": "¿Qué rango de prioridades utiliza Iris y cuándo envejece una tarea?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/iris-scheduler.md",
+        "line": 6,
+        "text": "Iris priorities are 0–4, with 4 highest. An aging increment applies after 70 seconds waiting."
+      }
+    ],
+    "id": 56
+  },
+  {
+    "question": "What must Aurora do when an invalidation sequence has a gap?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/aurora-cache.md",
+        "line": 24,
+        "text": "The invalidation sequence is monotonically increasing per tenant; gaps trigger a full resync, not speculative replay."
+      }
+    ],
+    "id": 57
+  },
+  {
+    "question": "¿Qué control previo al análisis y qué cuarentena aplica Jade si hay entradas defectuosas?",
+    "category": "multi",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/jade-pipeline.md",
+        "line": 21,
+        "text": "Check SHA-256 against the signed manifest before parsing; any mismatch aborts the whole batch."
+      },
+      {
+        "file": "benchmarks/v2/corpus/jade-pipeline.md",
+        "line": 18,
+        "text": "Rows with unknown units are quarantined individually; valid rows continue and the count is reported."
+      }
+    ],
+    "id": 58
+  },
+  {
+    "question": "¿Qué exclusividad y caducidad aplica Ember a una reserva GPU?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/ember-gpu.md",
+        "line": 18,
+        "text": "One exclusive GPU owner at a time; the lock expires after 12 minutes unless renewed."
+      }
+    ],
+    "id": 59
+  },
+  {
+    "question": "What location and validation precede restoration into production?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/delta-retention.md",
+        "line": 15,
+        "text": "A restore uses a quarantined namespace; integrity is checked against a manifest before promotion."
+      }
+    ],
+    "id": 60
+  },
+  {
+    "question": "¿Cuánto dura una entrada de Aurora y cuál es la excepción al período de gracia?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/aurora-cache.md",
+        "line": 6,
+        "text": "Aurora entries expire after 45 seconds. Stale reads may last another 12 seconds, but not for billing keys."
+      }
+    ],
+    "id": 61
+  },
+  {
+    "question": "¿Dónde y cuándo se impide que el inventario quede negativo?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/granite-db.md",
+        "line": 21,
+        "text": "Inventory quantity cannot go below zero; the invariant is enforced inside the same transaction as reservation."
+      }
+    ],
+    "id": 62
+  },
+  {
+    "question": "Which Granite queries may use a replica and which must not?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/granite-db.md",
+        "line": 24,
+        "text": "Read replicas may serve reports only; reservation decisions always use the primary."
+      }
+    ],
+    "id": 63
+  },
+  {
+    "question": "¿Cómo evita Aurora que varios clientes regeneren simultáneamente una clave? Incluya los tiempos.",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/aurora-cache.md",
+        "line": 12,
+        "text": "A single leader refreshes a missing key under a 350 ms lease. Followers retry once with jitter of 17–31 ms."
+      }
+    ],
+    "id": 64
+  },
+  {
+    "question": "Is Brisa ordering global or scoped, and what is the scope?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/brisa-queue.md",
+        "line": 18,
+        "text": "Messages preserve per-account order only, never global chronological order."
+      }
+    ],
+    "id": 65
+  },
+  {
+    "question": "Compare la recuperación de Cobalt con la restauración de Delta: qué verificaciones previas a promoción requieren.",
+    "category": "cross",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/cobalt-deploy.md",
+        "line": 27,
+        "text": "Recovery is confirmed by 10 healthy minutes plus a synthetic write/read round-trip."
+      },
+      {
+        "file": "benchmarks/v2/corpus/delta-retention.md",
+        "line": 15,
+        "text": "A restore uses a quarantined namespace; integrity is checked against a manifest before promotion."
+      }
+    ],
+    "id": 66
+  },
+  {
+    "question": "¿Qué condición impide eliminar las marcas de borrado durante compactación?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/delta-retention.md",
+        "line": 18,
+        "text": "Compaction may merge immutable partitions, but must preserve tombstones until all replicas checkpoint."
+      }
+    ],
+    "id": 67
+  },
+  {
+    "question": "¿Cómo se califica una comparación respaldada por una sola de dos fuentes necesarias?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/helios-testing.md",
+        "line": 24,
+        "text": "A comparison has two required sources; a single-source partial match must score zero."
+      }
+    ],
+    "id": 68
+  },
+  {
+    "question": "¿Qué aritmética exige Jade para cantidades decimales?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/jade-pipeline.md",
+        "line": 9,
+        "text": "Normalize decimal fields with exact base-10 arithmetic; binary floating-point rounding is forbidden for totals."
+      }
+    ],
+    "id": 69
+  },
+  {
+    "question": "What is the safe Brisa shutdown procedure for unfinished jobs?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/brisa-queue.md",
+        "line": 27,
+        "text": "Drain running jobs for 18 seconds. Return unacknowledged jobs to the queue instead of marking success."
+      }
+    ],
+    "id": 70
+  },
+  {
+    "question": "What dual-control and time limit govern elevated access?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/faro-access.md",
+        "line": 24,
+        "text": "Privilege elevation requires approval from two distinct authorized reviewers, with a 30-minute duration."
+      }
+    ],
+    "id": 71
+  },
+  {
+    "question": "¿Qué errores obligan a detener la prueba y qué evidencia debe preservarse?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/ember-gpu.md",
+        "line": 27,
+        "text": "Abort on three consecutive non-finite outputs or a device-lost error; preserve the first failing input."
+      }
+    ],
+    "id": 72
+  },
+  {
+    "question": "Contraste la parada de entrada de Brisa con la retirada de réplicas de Cobalt: umbrales y consecuencias.",
+    "category": "cross",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/brisa-queue.md",
+        "line": 21,
+        "text": "Pause intake above 900 unacknowledged jobs; resume below 630."
+      },
+      {
+        "file": "benchmarks/v2/corpus/cobalt-deploy.md",
+        "line": 18,
+        "text": "Readiness probes run every 6 seconds; three failures remove the replica from traffic but do not kill it."
+      }
+    ],
+    "id": 73
+  },
+  {
+    "question": "¿Qué contenido recoge la auditoría de Delta y qué excluye?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/delta-retention.md",
+        "line": 21,
+        "text": "Audit entries keep record ID, action and policy version; payload content is never included."
+      }
+    ],
+    "id": 74
+  },
+  {
+    "question": "What must be held constant when comparing Ember kernels and what invalidates a run?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/ember-gpu.md",
+        "line": 15,
+        "text": "Compare same quantization, inputs, sampling seed and context capacity. Any NaN invalidates the run."
+      }
+    ],
+    "id": 75
+  },
+  {
+    "question": "Name the Granite lookup index columns in order.",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/granite-db.md",
+        "line": 9,
+        "text": "The orders lookup uses a composite index on (tenant_id, created_at, id); tenant_id must be the leading column."
+      }
+    ],
+    "id": 76
+  },
+  {
+    "question": "¿Qué dos comprobaciones acreditan recuperación tras rollback?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/cobalt-deploy.md",
+        "line": 27,
+        "text": "Recovery is confirmed by 10 healthy minutes plus a synthetic write/read round-trip."
+      }
+    ],
+    "id": 77
+  },
+  {
+    "question": "¿Cómo se protege la separación entre el banco Helios y los cambios posteriores? Incluya tamaño y huella.",
+    "category": "multi",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/helios-testing.md",
+        "line": 6,
+        "text": "Helios freezes 60 unseen cases before evaluation; the tuning set is separate and never merged into holdout."
+      },
+      {
+        "file": "benchmarks/v2/corpus/helios-testing.md",
+        "line": 21,
+        "text": "Test questions and gold answers are hashed before execution; any later edits invalidate blind status."
+      }
+    ],
+    "id": 78
+  },
+  {
+    "question": "¿Cómo se separan los permisos del auditor y del operador?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/faro-access.md",
+        "line": 9,
+        "text": "Auditors have read-only access to the event journal; operators may restart workers but cannot alter audit history."
+      }
+    ],
+    "id": 79
+  },
+  {
+    "question": "¿Qué conserva y qué elimina la envoltura de una tarea envenenada?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/brisa-queue.md",
+        "line": 24,
+        "text": "The dead-letter envelope retains schema_version, event_id and failure_class, but strips the raw customer payload."
+      }
+    ],
+    "id": 80
+  },
+  {
+    "question": "Which verification precedes parsing and what follows a mismatch?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/jade-pipeline.md",
+        "line": 21,
+        "text": "Check SHA-256 against the signed manifest before parsing; any mismatch aborts the whole batch."
+      }
+    ],
+    "id": 81
+  },
+  {
+    "question": "¿Qué tipo de reloj usa Iris en plazos relativos y para qué guarda hora civil?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/iris-scheduler.md",
+        "line": 27,
+        "text": "Relative deadlines use monotonic time; wall clock is recorded for human-readable audit."
+      }
+    ],
+    "id": 82
+  },
+  {
+    "question": "What should happen if the usage meter cannot resolve a difference?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/helios-testing.md",
+        "line": 27,
+        "text": "Do not buy credits or force usage resets. If consumption is below measurement resolution, report inconclusive."
+      }
+    ],
+    "id": 83
+  },
+  {
+    "question": "¿Cómo puntúa Helios una respuesta vacía causada por timeout?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/helios-testing.md",
+        "line": 12,
+        "text": "An empty response counts as zero, even when the harness timed out; no missing rows are excluded."
+      }
+    ],
+    "id": 84
+  },
+  {
+    "question": "Contraste los permisos de auditor Faro con las rutas de consultas Granite que admiten réplica.",
+    "category": "cross",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/faro-access.md",
+        "line": 9,
+        "text": "Auditors have read-only access to the event journal; operators may restart workers but cannot alter audit history."
+      },
+      {
+        "file": "benchmarks/v2/corpus/granite-db.md",
+        "line": 24,
+        "text": "Read replicas may serve reports only; reservation decisions always use the primary."
+      }
+    ],
+    "id": 85
+  },
+  {
+    "question": "¿Cuántas semillas usa Helios y qué parámetros no deben cambiar?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/helios-testing.md",
+        "line": 18,
+        "text": "Run five seeds for stochastic inference; keep temperature and model revision fixed."
+      }
+    ],
+    "id": 86
+  },
+  {
+    "question": "¿Qué límite de intentos aplica Faro y qué información no debe revelar el mensaje?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/faro-access.md",
+        "line": 27,
+        "text": "Limit attempts to 8 per 10 minutes per account; response text must not reveal whether an account exists."
+      }
+    ],
+    "id": 87
+  },
+  {
+    "question": "¿Cómo separa Delta la clave que cifra datos de la que la protege?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/delta-retention.md",
+        "line": 12,
+        "text": "Each archive uses a per-batch data encryption key wrapped by a separately managed key encryption key."
+      }
+    ],
+    "id": 88
+  },
+  {
+    "question": "Which fields must appear in the Cobalt release record?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/cobalt-deploy.md",
+        "line": 24,
+        "text": "Release records contain commit, artifact digest, approver role and UTC timestamp; never credentials."
+      }
+    ],
+    "id": 89
+  },
+  {
+    "question": "What summary fields make a Jade run auditable?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/jade-pipeline.md",
+        "line": 27,
+        "text": "Report accepted, quarantined, duplicate and rejected counts, plus the transform revision."
+      }
+    ],
+    "id": 90
+  },
+  {
+    "question": "Compare la política de alertas de snapshots de Delta con la alerta de temperatura de Ember; indique qué acciones son automáticas.",
+    "category": "cross",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/delta-retention.md",
+        "line": 27,
+        "text": "A missing snapshot for two daily intervals raises a critical alert; no retention extension is automatic."
+      },
+      {
+        "file": "benchmarks/v2/corpus/ember-gpu.md",
+        "line": 9,
+        "text": "At 86 C hotspot sustained for 15 seconds, reduce batch from 512 to 256; never change voltage automatically."
+      }
+    ],
+    "id": 91
+  },
+  {
+    "question": "¿Qué frecuencia y consecuencia tienen los fallos de readiness?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/cobalt-deploy.md",
+        "line": 18,
+        "text": "Readiness probes run every 6 seconds; three failures remove the replica from traffic but do not kill it."
+      }
+    ],
+    "id": 92
+  },
+  {
+    "question": "¿A quién pertenece el candado GPU y quién puede modificarlo?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/iris-scheduler.md",
+        "line": 21,
+        "text": "A GPU reservation belongs to its owner, not the client connection. Other owners cannot renew or release it."
+      }
+    ],
+    "id": 93
+  },
+  {
+    "question": "What two expiration limits apply to Faro sessions?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/faro-access.md",
+        "line": 6,
+        "text": "Faro access sessions expire after 22 minutes idle or 6 hours absolute, whichever occurs first."
+      }
+    ],
+    "id": 94
+  },
+  {
+    "question": "What concurrency limits apply to CPU and GPU jobs?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/iris-scheduler.md",
+        "line": 9,
+        "text": "At most 6 CPU tasks and 1 GPU task may run concurrently; jobs declare resource class."
+      }
+    ],
+    "id": 95
+  },
+  {
+    "question": "When does Iris reserve interactive capacity, and how much?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/iris-scheduler.md",
+        "line": 15,
+        "text": "Reserve one CPU slot for interactive tasks whenever the background queue exceeds 14 jobs."
+      }
+    ],
+    "id": 96
+  },
+  {
+    "question": "Si se pierde un rol durante una sesión elevada, ¿qué exigen revocación y aprobación?",
+    "category": "multi",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/faro-access.md",
+        "line": 21,
+        "text": "Role removal invalidates active sessions within 40 seconds; do not wait for idle expiry."
+      },
+      {
+        "file": "benchmarks/v2/corpus/faro-access.md",
+        "line": 24,
+        "text": "Privilege elevation requires approval from two distinct authorized reviewers, with a 30-minute duration."
+      }
+    ],
+    "id": 97
+  },
+  {
+    "question": "¿Qué hace Jade con filas de unidades desconocidas y con filas válidas?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/jade-pipeline.md",
+        "line": 18,
+        "text": "Rows with unknown units are quarantined individually; valid rows continue and the count is reported."
+      }
+    ],
+    "id": 98
+  },
+  {
+    "question": "¿Qué datos se registran al autenticar y cuáles quedan excluidos?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/faro-access.md",
+        "line": 18,
+        "text": "Log authentication outcome and a pseudonymous subject ID, never the secret or recovery code."
+      }
+    ],
+    "id": 99
+  },
+  {
+    "question": "¿Qué determina la clave idempotente y qué acción queda prohibida al reintentar?",
+    "category": "direct",
+    "required": [
+      {
+        "file": "benchmarks/v2/corpus/jade-pipeline.md",
+        "line": 15,
+        "text": "The result key is source digest plus transform revision; retries never append to an existing result."
+      }
+    ],
+    "id": 100
+  }
+]
