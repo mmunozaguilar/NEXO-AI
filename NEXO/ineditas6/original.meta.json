@@ -1,0 +1,62 @@
+{
+  "model": "Qwen4 35B A3B GSQ-RCO",
+  "calls": [
+    {
+      "i": "1",
+      "valid_indices": true,
+      "seconds": 12.07
+    },
+    {
+      "i": "2",
+      "valid_indices": true,
+      "seconds": 3.758
+    },
+    {
+      "i": "3",
+      "valid_indices": true,
+      "seconds": 6.463
+    },
+    {
+      "i": "4",
+      "valid_indices": true,
+      "seconds": 5.671
+    },
+    {
+      "i": "5",
+      "valid_indices": true,
+      "seconds": 3.631
+    },
+    {
+      "i": "6",
+      "valid_indices": true,
+      "seconds": 3.891
+    },
+    {
+      "i": "7",
+      "valid_indices": true,
+      "seconds": 6.104
+    },
+    {
+      "i": "8",
+      "valid_indices": true,
+      "seconds": 4.422
+    },
+    {
+      "i": "10",
+      "valid_indices": true,
+      "seconds": 5.736
+    },
+    {
+      "i": "11",
+      "valid_indices": true,
+      "seconds": 5.18
+    },
+    {
+      "i": "12",
+      "valid_indices": true,
+      "seconds": 6.898
+    }
+  ],
+  "wall_s": 63.826,
+  "via": "MCP"
+}

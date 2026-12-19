@@ -1,0 +1,52 @@
+# NEXO-AI
+
+Local, extractive context reduction for AI-assisted technical research. NEXO selects relevant source fragments before sending evidence to an assistant; an optional local language model can propose a smaller set of fragment indices. It does not modify model weights.
+
+**Research result (2026-12-19): 90.72% fewer isolated evidence tokens, with 12/12 required-evidence checks retained in a frozen technical benchmark.** This is not an estimate of billed tokens, overall answer accuracy, or subscription quota savings.
+
+| Retrieval path | Evidence checks | Evidence tokens | Reduction vs. full |
+|---|---:|---:|---:|
+| Full documents | 12/12 | 82,476 | — |
+| CPU lexical selection | 12/12 | 15,238 | 81.52% |
+| NEXO + original Qwen | 12/12 | 10,182 | 87.65% |
+| NEXO + Swift Qwen | 12/12 | 7,655 | 90.72% |
+
+Measured on AMD RX 9070 XT, Citron, Qwen4-35B-A3B GSQ-RCO IQ2_S and Swift counterpart, DFlash2 Q4_K, confidence 0.5. The CPU path needs no GPU. Different GPUs and models must be validated independently. NEXO is not affiliated with any model vendor.
+
+## Quick start (Python 3.11+)
+
+No Python dependencies for the CPU selector or evidence replay:
+
+```sh
+git clone https://github.com/mmunozaguilar/NEXO-AI.git
+cd NEXO-AI
+python3 nexo_ai.py "¿Qué geometría exige QSA?" Citron-300/sparse-qsa-auditoria.md
+python3 NEXO/ineditas6/replay.py
+python3 -m unittest discover -s tests -v
+```
+
+Use `--root /path/to/corpus` for your documents and `--complete` to read full sources. Input paths must remain inside that corpus. Source fragments carry file and line references. Selections are partial: check original evidence when a claim matters or a result seems incomplete.
+
+For optional local model selection, start your own compatible inference server exposing `/v1/models` and `/v1/chat/completions` on loopback. Default port is 8090; set `NEXO_PORT` or `NEXO_MODEL` when needed:
+
+```sh
+python3 nexo_ai.py --local-selector "¿Qué geometría exige QSA?" Citron-300/*.md
+```
+
+The opt-in command does not start or stop a GPU process; the operator must ensure the local server has exclusive resources when necessary. No API keys, model weights, subscriptions or cloud accounts are needed for the offline replay.
+
+## Documentation
+
+- [Research history and verified results (ES)](docs/investigacion.md)
+- [Methodology, limitations and replication (EN)](docs/methodology.md)
+- [AMD/NVIDIA portability and validation plan](docs/portability.md)
+- [Frozen evidence benchmark and measurements](NEXO/ineditas6/)
+- [Attribution and third-party components](NOTICE.md)
+
+The corpus contains six technical audit notes and a 12-question bank. Recorded local-model indices are included; offline replay checks them against the original source locations. A fresh live run can differ. Release code retains the tested lexical selector and safeguards; the public CLI uses an explicit local endpoint rather than private GPU/process controls.
+
+## Español
+
+NEXO-AI reduce el contexto antes de consultar una IA. Conserva referencias, números, riesgos e incertidumbres; selecciona fragmentos literales y amplía el contexto cuando hay dudas. Ofrece búsqueda CPU independiente del hardware, con selección opcional por Qwen/Swift local. El resultado del banco congelado es 12/12 en recuperación de evidencia, con 90,72% menos tokens de evidencia usando Swift. **No hemos demostrado un ahorro equivalente en la cuota de un servicio en la nube.** La investigación permanece abierta a réplicas y mejoras.
+
+Licensed under MIT for the original NEXO-AI code. Citron-derived snippets retain the separate upstream MIT notice. See NOTICE.

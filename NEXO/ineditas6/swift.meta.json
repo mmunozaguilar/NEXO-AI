@@ -1,0 +1,62 @@
+{
+  "model": "Swift",
+  "calls": [
+    {
+      "i": "1",
+      "valid_indices": true,
+      "seconds": 12.786
+    },
+    {
+      "i": "2",
+      "valid_indices": true,
+      "seconds": 3.92
+    },
+    {
+      "i": "3",
+      "valid_indices": true,
+      "seconds": 3.865
+    },
+    {
+      "i": "4",
+      "valid_indices": true,
+      "seconds": 5.502
+    },
+    {
+      "i": "5",
+      "valid_indices": true,
+      "seconds": 5.01
+    },
+    {
+      "i": "6",
+      "valid_indices": true,
+      "seconds": 5.748
+    },
+    {
+      "i": "7",
+      "valid_indices": true,
+      "seconds": 3.736
+    },
+    {
+      "i": "8",
+      "valid_indices": true,
+      "seconds": 6.096
+    },
+    {
+      "i": "10",
+      "valid_indices": true,
+      "seconds": 6.029
+    },
+    {
+      "i": "11",
+      "valid_indices": true,
+      "seconds": 5.835
+    },
+    {
+      "i": "12",
+      "valid_indices": true,
+      "seconds": 4.689
+    }
+  ],
+  "wall_s": 63.217,
+  "via": "MCP"
+}

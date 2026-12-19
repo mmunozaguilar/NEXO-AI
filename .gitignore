@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.cache-nexo/
+.venv/
+.env*
+*.gguf
+*.sqlite*
+*.db
+*.log
+*.pem
+*.key

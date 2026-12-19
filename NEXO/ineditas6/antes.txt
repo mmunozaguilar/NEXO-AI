@@ -1,0 +1,13 @@
+1 1277 ['head=4*gl_WorkGroupID.z', 'head=gl_WorkGroupID.z']
+2 3010 []
+3 1641 ['width=ssm.state_size=128', 'kh=ssm.group_count=16', 'vh=ssm.time_step_rank=32', '524288 words']
+4 4402 []
+5 3059 []
+6 4119 []
+7 4131 []
+8 3607 ['(capacity+pool-1)/pool', 'width*heads=512']
+9 3777 []
+10 4494 []
+11 4491 []
+12 3840 []
+antes 9 41848 0

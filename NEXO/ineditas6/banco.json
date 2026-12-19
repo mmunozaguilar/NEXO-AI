@@ -1,0 +1,14 @@
+[
+["attention-tile-auditoria",4,5,"En el shader attention_tile, ¿qué expresión selecciona la cabeza sparse y cuál la cabeza no sparse?",["head=4*gl_WorkGroupID.z","head=gl_WorkGroupID.z"]],
+["attention-tile-auditoria",11,13,"¿Qué reducciones clustered usa attention_tile y cuál es el parámetro de palabras de KV Q8?",["subgroupClusteredAdd/Max","Q8_HEAD_WORDS=68"]],
+["deltanet-ssm-auditoria",4,6,"¿Qué valores de width, kh y vh tiene DeltaNet y cuál es la memoria recurrente por capa?",["width=ssm.state_size=128","kh=ssm.group_count=16","vh=ssm.time_step_rank=32","524288 words"]],
+["deltanet-ssm-auditoria",9,13,"¿Qué kernel procesa la verificación DeltaNet antes del núcleo verify_delta y cuál es el kernel escalar?",["qwen4_delta_input","qwen4_delta_scalar","qwen4_verify_delta"]],
+["moe-dispatch-auditoria",5,9,"En moe-dispatch, ¿cuál es el criterio de expert_tile y a partir de qué batch se reserva expert_order?",["batch>=512 ? 16 : batch>=64 ? 4 : 1","@batch >= 8","meta('expert_count') == 256"]],
+["moe-dispatch-auditoria",14,16,"¿Cuántos slots de padding como máximo contempla moe-dispatch en batch 1024 y en batch 64?",["3840","768"]],
+["sparse-qsa-auditoria",7,10,"¿Qué geometría exige QSA para pooling, dimensión, cabezas y divisibilidad del presupuesto?",["pool == 4","width == 128","heads == 4","budget % pool == 0"]],
+["sparse-qsa-auditoria",15,16,"¿Qué expresión calcula los bloques QSA y cuántas posiciones se reservan para query?",["(capacity+pool-1)/pool","width*heads=512"]],
+["verify-commit-auditoria",5,8,"En CausalAdaptiveWindow, ¿en qué momento se decide incluir una propuesta y cómo actúa el calentamiento de la ventana?",["ANTES","Sampling.draw(q_i, draft_rng)","12 rondas","confidence >= cutoff"]],
+["verify-commit-auditoria",9,13,"¿Qué tokens indexa commit y qué función de reloj vuelve variable el ancho adaptativo?",["solo tokens confirmados","observe(good,t4-t0)"]],
+["auditoria-overlap",8,10,"¿Qué variable habilita restore overlap y qué modo de commit se guarda siempre?",["CITRON_RESTORE_OVERLAP=1","COMMIT_MODES.fetch(count)"]],
+["auditoria-overlap",12,15,"En citron_run_draft_overlap, ¿qué submit tiene fence y cuál se envía sin fence?",["dsub","con fence","rsub","VK_NULL_HANDLE"]]
+]
