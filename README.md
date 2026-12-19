@@ -76,3 +76,19 @@ printf '%s' 'suma 7 y 12' | python nexo_preflight.py
 printf '%s' 'Explain the methodology' | python nexo_preflight.py --assistant claude --evidence docs/methodology.md
 ```
 Exact local results need no assistant call. Other tasks produce a reviewable handoff for ChatGPT, Claude or Gemini; the assistant flag only labels the destination. Nothing is sent or stored, no model is launched, and sources are explicit. Review evidence for confidential content before manually sharing it. This is a CLI, not an interception of native chat UIs. See [100-case retrospective check](benchmarks/retrospective/) for results and limitations.
+
+### Prospective cost ledger (opt-in, private)
+
+Use a private database outside the repository. Start before routing; close every job including failures, after checking the same acceptance rubric. All charges and corrections for retries belong to that job. No prompt, result or evidence is saved. No usage export or energy is automatically inferred.
+
+```sh
+# Routed arm registers automatically before classification:
+printf '%s' 'suma 7 y 12' | python nexo_preflight.py --ledger "$HOME/.nexo-ledger.db"
+# Baseline arm: only enroll when you already intend to use the baseline workflow.
+python nexo_ledger.py --db "$HOME/.nexo-ledger.db" start --arm baseline
+# Replace ID with the printed job ID; confirm correctness first.
+python nexo_ledger.py --db "$HOME/.nexo-ledger.db" finish ID --route cpu --accepted yes --calls 0 --corrections 0 --billing offline
+python nexo_ledger.py --db "$HOME/.nexo-ledger.db" report
+```
+
+Use `--billing subscription` for flat subscriptions; no per-task charge is inferred. For metered calls, enter actual reconciled charges with `--billing metered --billed-usd AMOUNT`. Enter measured electricity cost with `--energy-usd AMOUNT`; otherwise it remains unknown. The report includes failed tasks in the cost numerator, separates pending jobs and does not claim causal savings. Use a private database per experiment; keep the independent rubric and comparison assignments in the experiment record. Do not create extra paid calls merely to populate the ledger.

@@ -29,6 +29,7 @@ def main():
     p.add_argument("--allow-json",action="append",default=[])
     p.add_argument("--evidence",action="append",default=[])
     p.add_argument("--task-json",action="store_true")
+    p.add_argument("--ledger",type=Path,help="Opt-in private prospective metadata ledger")
     a=p.parse_args()
     try:
         raw=sys.stdin.buffer.read(64001)
@@ -37,7 +38,15 @@ def main():
         if not s:raise ValueError("empty task")
         task=strict_json(s) if a.task_json else {"type":"request","text":s}
         if not isinstance(task,dict):raise ValueError("task must be an object")
-        print(json.dumps(preflight(task,a.root,a.allow_json,a.evidence,a.assistant),ensure_ascii=False,indent=2))
+        job=None
+        if a.ledger:
+            from nexo_ledger import connect,start
+            db=connect(a.ledger)
+            try:job=start(db,"routed")
+            finally:db.close()
+        result=preflight(task,a.root,a.allow_json,a.evidence,a.assistant)
+        if job:result["ledger_id"]=job
+        print(json.dumps(result,ensure_ascii=False,indent=2))
     except (ValueError,OSError,TypeError) as e:p.error(str(e))
 
 if __name__=="__main__":main()
