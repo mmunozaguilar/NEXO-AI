@@ -21,6 +21,7 @@ def evidence_found(text,required):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--counter",nargs=2,metavar=("EXECUTABLE","GGUF"))
+    ap.add_argument("--check",action="store_true",help="Check published coverage/bytes without replacing recorded results")
     args=ap.parse_args()
     for line in (D/"frozen.sha256").read_text().splitlines():
         h,path=line.split("  ",1)
@@ -61,6 +62,14 @@ def main():
     for s in summary.values():
         s["byte_reduction_pct"]=round(100*(1-s["bytes"]/baseline["bytes"]),2)
         if args.counter:s["token_reduction_pct"]=round(100*(1-s["tokens"]/baseline["tokens"]),2)
+    if args.check:
+        recorded=json.loads((D/"results.json").read_text())
+        for method,metrics in summary.items():
+            for field in ("correct","total","bytes","categories"):
+                assert metrics[field]==recorded["methods"][method][field], (method,field)
+        assert dict(routes)==recorded["adaptive_routes"]
+        print("Frozen 100-question benchmark reproduced: coverage and bytes")
+        return
     with (D/"results.csv").open("w") as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     report=dict(methods=summary,adaptive_routes=dict(routes),tokenizer="original IQ2_S GGUF, no special tokens" if args.counter else None)

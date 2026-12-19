@@ -1,0 +1,23 @@
+name: GPU replication
+description: Report an independent NEXO/GPU benchmark (no private logs).
+title: "[Replication] "
+body:
+  - type: input
+    id: hardware
+    attributes:
+      label: GPU, VRAM, CPU
+    validations:
+      required: true
+  - type: textarea
+    id: software
+    attributes:
+      label: OS, driver, runtime commit, backend, model and draft hashes, quantization, context size and sampling
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Held-out accuracy, token counts, latency, prefill/decode speed, VRAM, errors and seeds
+      description: Include matched baseline, raw aggregate results, limitations, and reproducible commands. Do not include secrets or private prompts.
+    validations:
+      required: true

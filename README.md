@@ -2,7 +2,13 @@
 
 Local, extractive context reduction for AI-assisted technical research. NEXO selects relevant source fragments before sending evidence to an assistant; an optional local language model can propose a smaller set of fragment indices. It does not modify model weights.
 
-**Research result (2026-12-19): 90.72% fewer isolated evidence tokens, with 12/12 required-evidence checks retained in a frozen technical benchmark.** This is not an estimate of billed tokens, overall answer accuracy, or subscription quota savings.
+## Update v0.2: adaptive retrieval
+
+A new frozen synthetic benchmark (100 questions, 16 source documents) achieved **100/100 evidence checks with 61.08% fewer evidence tokens** (927,500 → 361,006). Ambiguous scope keeps the entire corpus; this happened in 37/100 cases. The historical lexical selector retained 57/100 on this more challenging benchmark. See [results, sparse baselines and limitations](benchmarks/v2/README.md). The earlier 12-case result below remains valid for its own corpus.
+
+The default CPU CLI now uses conservative adaptive source routing. Use `--literal` for the historical lexical selector or `--complete` to force full context. A read-only [MCP stdio adapter](docs/mcp.md) is available; [seven-point research status](docs/roadmap-v2.md) includes pending live QA, dense semantic, quota and external GPU tests.
+
+**Research result (2026-12-19, initial benchmark): 90.72% fewer isolated evidence tokens, with 12/12 required-evidence checks retained in a frozen technical benchmark.** This is not an estimate of billed tokens, overall answer accuracy, or subscription quota savings.
 
 | Retrieval path | Evidence checks | Evidence tokens | Reduction vs. full |
 |---|---:|---:|---:|
@@ -22,6 +28,7 @@ git clone https://github.com/mmunozaguilar/NEXO-AI.git
 cd NEXO-AI
 python3 nexo_ai.py "¿Qué geometría exige QSA?" Citron-300/sparse-qsa-auditoria.md
 python3 NEXO/ineditas6/replay.py
+python3 benchmarks/v2/evaluate.py --check
 python3 -m unittest discover -s tests -v
 ```
 

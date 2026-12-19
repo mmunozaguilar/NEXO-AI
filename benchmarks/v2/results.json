@@ -1,0 +1,80 @@
+{
+  "methods": {
+    "full": {
+      "correct": 100,
+      "total": 100,
+      "bytes": 3240400,
+      "timing_ms": 31.354,
+      "categories": {
+        "direct": 80,
+        "multi": 10,
+        "cross": 10
+      },
+      "tokens": 927500,
+      "byte_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0
+    },
+    "legacy": {
+      "correct": 57,
+      "total": 100,
+      "bytes": 220765,
+      "timing_ms": 175.392,
+      "categories": {
+        "direct": 50,
+        "multi": 3,
+        "cross": 4
+      },
+      "tokens": 61273,
+      "byte_reduction_pct": 93.19,
+      "token_reduction_pct": 93.39
+    },
+    "bm25": {
+      "correct": 44,
+      "total": 100,
+      "bytes": 84623,
+      "timing_ms": 381.576,
+      "categories": {
+        "direct": 42,
+        "multi": 2,
+        "cross": 0
+      },
+      "tokens": 24196,
+      "byte_reduction_pct": 97.39,
+      "token_reduction_pct": 97.39
+    },
+    "tfidf": {
+      "correct": 43,
+      "total": 100,
+      "bytes": 79896,
+      "timing_ms": 466.285,
+      "categories": {
+        "direct": 41,
+        "multi": 2,
+        "cross": 0
+      },
+      "tokens": 22313,
+      "byte_reduction_pct": 97.53,
+      "token_reduction_pct": 97.59
+    },
+    "adaptive": {
+      "correct": 100,
+      "total": 100,
+      "bytes": 1276619,
+      "timing_ms": 86.521,
+      "categories": {
+        "direct": 80,
+        "multi": 10,
+        "cross": 10
+      },
+      "tokens": 361006,
+      "byte_reduction_pct": 60.6,
+      "token_reduction_pct": 61.08
+    }
+  },
+  "adaptive_routes": {
+    "full_uncertain_scope": 35,
+    "explicit_source": 63,
+    "full_ambiguous_comparison": 2
+  },
+  "tokenizer": "original IQ2_S GGUF, no special tokens"
+}
