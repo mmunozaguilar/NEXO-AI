@@ -1,0 +1,1356 @@
+[
+  {
+    "question": "original, llamada 11: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        10,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 51,
+    "id": 1
+  },
+  {
+    "question": "Llamada 4, tok/s decode Swift menos Original",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "245.19",
+        "231.89"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "133/10",
+    "id": 2
+  },
+  {
+    "question": "Comparar calidad de programación compleja Original frente a Swift con nuevos tests.",
+    "task": {
+      "type": "request",
+      "text": "Comparar calidad de programación compleja Original frente a Swift con nuevos tests."
+    },
+    "expected_route": "review",
+    "id": 3
+  },
+  {
+    "question": "Comparar recuperación semántica BGE-M3 contra NEXO con un modelo real.",
+    "task": {
+      "type": "request",
+      "text": "Comparar recuperación semántica BGE-M3 contra NEXO con un modelo real."
+    },
+    "expected_route": "review",
+    "id": 4
+  },
+  {
+    "question": "Llamada 9, tok/s decode Swift menos Original",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "285.14",
+        "318.14"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "-33",
+    "id": 5
+  },
+  {
+    "question": "original, llamada 10: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        9,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1622,
+    "id": 6
+  },
+  {
+    "question": "Medir costo eléctrico incremental de inferencia local.",
+    "task": {
+      "type": "request",
+      "text": "Medir costo eléctrico incremental de inferencia local."
+    },
+    "expected_route": "review",
+    "id": 7
+  },
+  {
+    "question": "original, llamada 6: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        5,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 121,
+    "id": 8
+  },
+  {
+    "question": "Banco v2: bm25 correct",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "methods",
+        "bm25",
+        "correct"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 44,
+    "id": 9
+  },
+  {
+    "question": "swift, llamada 2: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        1,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1297,
+    "id": 10
+  },
+  {
+    "question": "original, llamada 2: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        1,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 27,
+    "id": 11
+  },
+  {
+    "question": "Llamada 8, tok/s decode Swift menos Original",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "326.87",
+        "312.07"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "74/5",
+    "id": 12
+  },
+  {
+    "question": "original, llamada 4: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        3,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 156,
+    "id": 13
+  },
+  {
+    "question": "swift, llamada 11: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        10,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 40,
+    "id": 14
+  },
+  {
+    "question": "Probar pérdida de calidad al inyectar un fallo en verificación DFlash2.",
+    "task": {
+      "type": "request",
+      "text": "Probar pérdida de calidad al inyectar un fallo en verificación DFlash2."
+    },
+    "expected_route": "review",
+    "id": 15
+  },
+  {
+    "question": "original, llamada 9: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        8,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1533,
+    "id": 16
+  },
+  {
+    "question": "original, llamada 5: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        4,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1123,
+    "id": 17
+  },
+  {
+    "question": "Llamada 1, tok/s decode Swift menos Original",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "274.13",
+        "266.08"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "161/20",
+    "id": 18
+  },
+  {
+    "question": "swift, llamada 5: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        4,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1123,
+    "id": 19
+  },
+  {
+    "question": "swift, llamada 8: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        7,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 89,
+    "id": 20
+  },
+  {
+    "question": "Llamada 6, tok/s decode Swift menos Original",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "283.46",
+        "274.52"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "447/50",
+    "id": 21
+  },
+  {
+    "question": "original, llamada 5: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        4,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 40,
+    "id": 22
+  },
+  {
+    "question": "Auditar divergencias numéricas de verify con contexto largo.",
+    "task": {
+      "type": "request",
+      "text": "Auditar divergencias numéricas de verify con contexto largo."
+    },
+    "expected_route": "review",
+    "id": 23
+  },
+  {
+    "question": "Evaluar memoria semántica fuera de equivalencias aritméticas.",
+    "task": {
+      "type": "request",
+      "text": "Evaluar memoria semántica fuera de equivalencias aritméticas."
+    },
+    "expected_route": "review",
+    "id": 24
+  },
+  {
+    "question": "Llamada 7, tokens decode Original menos Swift",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "311",
+        "142"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "169",
+    "id": 25
+  },
+  {
+    "question": "original, llamada 7: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        6,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 311,
+    "id": 26
+  },
+  {
+    "question": "swift, llamada 5: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        4,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 89,
+    "id": 27
+  },
+  {
+    "question": "Validar Citron y DFlash2 en una GPU NVIDIA.",
+    "task": {
+      "type": "request",
+      "text": "Validar Citron y DFlash2 en una GPU NVIDIA."
+    },
+    "expected_route": "review",
+    "id": 28
+  },
+  {
+    "question": "swift, llamada 6: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        5,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1419,
+    "id": 29
+  },
+  {
+    "question": "original, llamada 10: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        9,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 197,
+    "id": 30
+  },
+  {
+    "question": "Llamada 7, tok/s decode Swift menos Original",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "324.74",
+        "289.96"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "1739/50",
+    "id": 31
+  },
+  {
+    "question": "original, llamada 1: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        0,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 90,
+    "id": 32
+  },
+  {
+    "question": "Verificar el ahorro de cuota real en Claude con el mismo trabajo.",
+    "task": {
+      "type": "request",
+      "text": "Verificar el ahorro de cuota real en Claude con el mismo trabajo."
+    },
+    "expected_route": "review",
+    "id": 33
+  },
+  {
+    "question": "original, llamada 3: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        2,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1356,
+    "id": 34
+  },
+  {
+    "question": "Llamada 3, tokens decode Original menos Swift",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "144",
+        "132"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "12",
+    "id": 35
+  },
+  {
+    "question": "swift, llamada 11: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        10,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1403,
+    "id": 36
+  },
+  {
+    "question": "original, llamada 6: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        5,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1419,
+    "id": 37
+  },
+  {
+    "question": "Determinar el ahorro real en la cuota de cinco horas de ChatGPT mediante grupos independientes.",
+    "task": {
+      "type": "request",
+      "text": "Determinar el ahorro real en la cuota de cinco horas de ChatGPT mediante grupos independientes."
+    },
+    "expected_route": "review",
+    "id": 38
+  },
+  {
+    "question": "Analizar factura real con costos por tarea y correcciones.",
+    "task": {
+      "type": "request",
+      "text": "Analizar factura real con costos por tarea y correcciones."
+    },
+    "expected_route": "review",
+    "id": 39
+  },
+  {
+    "question": "Validar interoperabilidad MCP con clientes reales.",
+    "task": {
+      "type": "request",
+      "text": "Validar interoperabilidad MCP con clientes reales."
+    },
+    "expected_route": "review",
+    "id": 40
+  },
+  {
+    "question": "swift, llamada 9: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        8,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1533,
+    "id": 41
+  },
+  {
+    "question": "swift, llamada 7: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        6,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1328,
+    "id": 42
+  },
+  {
+    "question": "Banco v2, número de rutas full_ambiguous_comparison",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "adaptive_routes",
+        "full_ambiguous_comparison"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 2,
+    "id": 43
+  },
+  {
+    "question": "Banco v2: tfidf correct",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "methods",
+        "tfidf",
+        "correct"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 43,
+    "id": 44
+  },
+  {
+    "question": "Llamada 5, tokens decode Original menos Swift",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "40",
+        "89"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "-49",
+    "id": 45
+  },
+  {
+    "question": "swift, llamada 6: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        5,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 181,
+    "id": 46
+  },
+  {
+    "question": "Determinar si el ahorro de contexto prolonga nuestra cuota semanal de ChatGPT.",
+    "task": {
+      "type": "request",
+      "text": "Determinar si el ahorro de contexto prolonga nuestra cuota semanal de ChatGPT."
+    },
+    "expected_route": "review",
+    "id": 47
+  },
+  {
+    "question": "original, llamada 9: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        8,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 126,
+    "id": 48
+  },
+  {
+    "question": "Llamada 4, tokens decode Original menos Swift",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "156",
+        "195"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "-39",
+    "id": 49
+  },
+  {
+    "question": "Banco v2: legacy correct",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "methods",
+        "legacy",
+        "correct"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 57,
+    "id": 50
+  },
+  {
+    "question": "original, llamada 3: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        2,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 144,
+    "id": 51
+  },
+  {
+    "question": "Banco v2: adaptive correct",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "methods",
+        "adaptive",
+        "correct"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 100,
+    "id": 52
+  },
+  {
+    "question": "Validar calidad de respuestas generadas con Qwen original en 100 casos.",
+    "task": {
+      "type": "request",
+      "text": "Validar calidad de respuestas generadas con Qwen original en 100 casos."
+    },
+    "expected_route": "review",
+    "id": 53
+  },
+  {
+    "question": "Banco v2: full correct",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "methods",
+        "full",
+        "correct"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 100,
+    "id": 54
+  },
+  {
+    "question": "swift, llamada 2: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        1,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 73,
+    "id": 55
+  },
+  {
+    "question": "Llamada 11, tokens decode Original menos Swift",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "51",
+        "40"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "11",
+    "id": 56
+  },
+  {
+    "question": "original, llamada 4: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        3,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1326,
+    "id": 57
+  },
+  {
+    "question": "Integrar deltas con un receptor que conserve la base y medir tokens facturados.",
+    "task": {
+      "type": "request",
+      "text": "Integrar deltas con un receptor que conserve la base y medir tokens facturados."
+    },
+    "expected_route": "review",
+    "id": 58
+  },
+  {
+    "question": "swift, llamada 8: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        7,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1502,
+    "id": 59
+  },
+  {
+    "question": "swift, llamada 3: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        2,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 132,
+    "id": 60
+  },
+  {
+    "question": "original, llamada 1: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        0,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1541,
+    "id": 61
+  },
+  {
+    "question": "Llamada 5, tok/s decode Swift menos Original",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "298.52",
+        "218.17"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "1607/20",
+    "id": 62
+  },
+  {
+    "question": "Llamada 6, tokens decode Original menos Swift",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "121",
+        "181"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "-60",
+    "id": 63
+  },
+  {
+    "question": "original, llamada 2: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        1,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1297,
+    "id": 64
+  },
+  {
+    "question": "original, llamada 7: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        6,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1328,
+    "id": 65
+  },
+  {
+    "question": "Validar calidad de respuestas generadas con Swift en 100 casos.",
+    "task": {
+      "type": "request",
+      "text": "Validar calidad de respuestas generadas con Swift en 100 casos."
+    },
+    "expected_route": "review",
+    "id": 66
+  },
+  {
+    "question": "swift, llamada 4: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        3,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1326,
+    "id": 67
+  },
+  {
+    "question": "Llamada 10, tokens decode Original menos Swift",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "197",
+        "156"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "41",
+    "id": 68
+  },
+  {
+    "question": "Banco v2: tfidf tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "methods",
+        "tfidf",
+        "tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 22313,
+    "id": 69
+  },
+  {
+    "question": "original, llamada 8: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        7,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 245,
+    "id": 70
+  },
+  {
+    "question": "Llamada 2, tokens decode Original menos Swift",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "27",
+        "73"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "-46",
+    "id": 71
+  },
+  {
+    "question": "swift, llamada 9: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        8,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 156,
+    "id": 72
+  },
+  {
+    "question": "Verificar el ahorro de cuota real en Gemini con tareas equivalentes.",
+    "task": {
+      "type": "request",
+      "text": "Verificar el ahorro de cuota real en Gemini con tareas equivalentes."
+    },
+    "expected_route": "review",
+    "id": 73
+  },
+  {
+    "question": "swift, llamada 4: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        3,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 195,
+    "id": 74
+  },
+  {
+    "question": "swift, llamada 7: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        6,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 142,
+    "id": 75
+  },
+  {
+    "question": "Llamada 3, tok/s decode Swift menos Original",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "290.23",
+        "259.13"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "311/10",
+    "id": 76
+  },
+  {
+    "question": "swift, llamada 1: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        0,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 66,
+    "id": 77
+  },
+  {
+    "question": "Determinar si el perfil COMPUTE mejora consumo energético real.",
+    "task": {
+      "type": "request",
+      "text": "Determinar si el perfil COMPUTE mejora consumo energético real."
+    },
+    "expected_route": "review",
+    "id": 78
+  },
+  {
+    "question": "swift, llamada 10: decode_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        9,
+        "decode_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 156,
+    "id": 79
+  },
+  {
+    "question": "original, llamada 8: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        7,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1502,
+    "id": 80
+  },
+  {
+    "question": "Banco v2, número de rutas full_uncertain_scope",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "adaptive_routes",
+        "full_uncertain_scope"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 35,
+    "id": 81
+  },
+  {
+    "question": "Banco v2: bm25 tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "methods",
+        "bm25",
+        "tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 24196,
+    "id": 82
+  },
+  {
+    "question": "Llamada 10, tok/s decode Swift menos Original",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "266.53",
+        "285.66"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "-1913/100",
+    "id": 83
+  },
+  {
+    "question": "Llamada 8, tokens decode Original menos Swift",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "245",
+        "89"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "156",
+    "id": 84
+  },
+  {
+    "question": "Validar si el modelo reentrenado llega a 400 tok/s reales.",
+    "task": {
+      "type": "request",
+      "text": "Validar si el modelo reentrenado llega a 400 tok/s reales."
+    },
+    "expected_route": "review",
+    "id": 85
+  },
+  {
+    "question": "Llamada 9, tokens decode Original menos Swift",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "126",
+        "156"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "-30",
+    "id": 86
+  },
+  {
+    "question": "Llamada 2, tok/s decode Swift menos Original",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "283.91",
+        "221.04"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "6287/100",
+    "id": 87
+  },
+  {
+    "question": "swift, llamada 3: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        2,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1356,
+    "id": 88
+  },
+  {
+    "question": "swift, llamada 1: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        0,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1541,
+    "id": 89
+  },
+  {
+    "question": "Banco v2: tokens completos menos adaptativo",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "927500",
+        "361006"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "566494",
+    "id": 90
+  },
+  {
+    "question": "Determinar portabilidad de kernels Citron en otra GPU AMD.",
+    "task": {
+      "type": "request",
+      "text": "Determinar portabilidad de kernels Citron en otra GPU AMD."
+    },
+    "expected_route": "review",
+    "id": 91
+  },
+  {
+    "question": "original, llamada 11: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "original",
+        10,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1403,
+    "id": 92
+  },
+  {
+    "question": "Banco v2: legacy tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "methods",
+        "legacy",
+        "tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 61273,
+    "id": 93
+  },
+  {
+    "question": "swift, llamada 10: prefill_tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "NEXO/ineditas6/performance.json",
+      "path": [
+        "swift",
+        9,
+        "prefill_tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 1622,
+    "id": 94
+  },
+  {
+    "question": "Llamada 11, tok/s decode Swift menos Original",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "270.32",
+        "281.45"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "-1113/100",
+    "id": 95
+  },
+  {
+    "question": "Banco v2: full tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "methods",
+        "full",
+        "tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 927500,
+    "id": 96
+  },
+  {
+    "question": "Reentrenar el borrador DFlash2 manteniendo calidad de programación.",
+    "task": {
+      "type": "request",
+      "text": "Reentrenar el borrador DFlash2 manteniendo calidad de programación."
+    },
+    "expected_route": "review",
+    "id": 97
+  },
+  {
+    "question": "Banco v2, número de rutas explicit_source",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "adaptive_routes",
+        "explicit_source"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 63,
+    "id": 98
+  },
+  {
+    "question": "Llamada 1, tokens decode Original menos Swift",
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "90",
+        "66"
+      ]
+    },
+    "expected_route": "local",
+    "expected": "24",
+    "id": 99
+  },
+  {
+    "question": "Banco v2: adaptive tokens",
+    "task": {
+      "type": "json_lookup",
+      "file": "benchmarks/v2/results.json",
+      "path": [
+        "methods",
+        "adaptive",
+        "tokens"
+      ]
+    },
+    "expected_route": "local",
+    "expected": 361006,
+    "id": 100
+  }
+]
