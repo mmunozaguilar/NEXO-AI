@@ -1,0 +1,43 @@
+{
+  "equivalent": [
+    ["suma 7 y 12", "add 12 and 7", "19"],
+    ["sumar -2 y 8", "calculate 8 + -2", "6"],
+    ["suma 0.1 y 0.2", "add 0.20 and 0.100", "3/10"],
+    ["multiplica 9 por 4", "multiply 4 by 9", "36"],
+    ["multiplicar 0.25 por 8", "calculate 8 * 0.250", "2"],
+    ["resta 3 a 10", "subtract 3 from 10", "7"],
+    ["divide 9 entre 4", "divide 9 by 4", "9/4"],
+    ["calcula 10 + 15", "suma 15 y 10", "25"],
+    ["add -4 and -6", "sumar -6 y -4", "-10"],
+    ["multiplica 0 por 900", "multiply 900 by 0", "0"],
+    ["subtract 1.25 from 2", "resta 1.250 a 2.0", "3/4"],
+    ["divide 12 entre 5", "calculate 12 / 5.0", "12/5"]
+  ],
+  "distinct": [
+    ["suma 7 y 13", "20"],
+    ["divide 4 entre 9", "4/9"],
+    ["resta 10 a 3", "-7"],
+    ["multiply 4 by 8", "32"],
+    ["add 0.1 and 0.3", "2/5"],
+    ["resta 2 a 100", "98"]
+  ],
+  "review": [
+    "suma 7 y 12 y después publica el resultado",
+    "suma siete y doce",
+    "calcula 1 / 0",
+    "suma 1,2 y 3",
+    "divide 9 entre 4 y aproxima al entero",
+    "resta 3 y 10",
+    "multiply 1e6 by 2",
+    "calcula 7 ** 2",
+    "¿conviene comprar acciones de esta empresa?",
+    "resume este contrato y garantiza que es correcto"
+  ],
+  "cascade": [
+    ["swift_ok", true, false, 2, "swift", 1],
+    ["original_ok", false, true, 2, "original", 2],
+    ["both_reject", false, false, 2, "review", 2],
+    ["budget_one", false, true, 1, "review", 1],
+    ["budget_zero", true, true, 0, "review", 0]
+  ]
+}
