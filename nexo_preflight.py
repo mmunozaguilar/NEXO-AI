@@ -30,6 +30,7 @@ def main():
     p.add_argument("--evidence",action="append",default=[])
     p.add_argument("--task-json",action="store_true")
     p.add_argument("--ledger",type=Path,help="Opt-in private prospective metadata ledger")
+    p.add_argument("--agent",choices=["astra","claude","gemini","deepseek","qwen","mario","other","unspecified"],default="unspecified")
     a=p.parse_args()
     try:
         raw=sys.stdin.buffer.read(64001)
@@ -42,7 +43,7 @@ def main():
         if a.ledger:
             from nexo_ledger import connect,start
             db=connect(a.ledger)
-            try:job=start(db,"routed")
+            try:job=start(db,"routed",a.agent)
             finally:db.close()
         result=preflight(task,a.root,a.allow_json,a.evidence,a.assistant)
         if job:result["ledger_id"]=job

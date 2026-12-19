@@ -29,3 +29,11 @@ class Ledger(unittest.TestCase):
         k=start(self.db,"routed")
         with self.assertRaises(ValueError):finish(self.db,k,"cpu",True,1,0,"offline")
         with self.assertRaises(ValueError):finish(self.db,k,"cloud",True,1,0,"subscription","0.01")
+    def test_shared_agents_unknown(self):
+        finish(self.db,start(self.db,"baseline","astra"),"cloud",True,None,None,"subscription")
+        finish(self.db,start(self.db,"routed","claude"),"cpu",True,0,0,"offline")
+        a=report(self.db,"astra")["arms"]["baseline"]
+        self.assertIsNone(a["cloud_calls"])
+        self.assertIsNone(a["corrections"])
+        self.assertEqual(report(self.db,"claude")["arms"]["routed"]["accepted"],1)
+        self.assertEqual(report(self.db)["arms"]["routed"]["accepted"],1)
