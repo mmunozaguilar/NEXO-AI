@@ -71,7 +71,7 @@ def main():
         print("Frozen 100-question benchmark reproduced: coverage and bytes")
         return
     with (D/"results.csv").open("w") as f:
-        w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n'); w.writeheader(); w.writerows(rows)
     report=dict(methods=summary,adaptive_routes=dict(routes),tokenizer="original IQ2_S GGUF, no special tokens" if args.counter else None)
     (D/"results.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))

@@ -10,7 +10,7 @@ def score(raw,required):
         rows=json.loads(raw)
         if not isinstance(rows,list):return False
         got={(r["file"],r["line"],r["quote"]) for r in rows if isinstance(r,dict)}
-        return all((r["file"],r["line"],r["text"]) in got for r in required)
+        return got=={(r["file"],r["line"],r["text"]) for r in required} and len(got)==len(rows)
     except (ValueError,TypeError,KeyError):return False
 
 def main():
