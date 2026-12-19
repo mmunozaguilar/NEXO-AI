@@ -67,3 +67,12 @@ The corpus contains six technical audit notes and a 12-question bank. Recorded l
 NEXO-AI reduce el contexto antes de consultar una IA. Conserva referencias, números, riesgos e incertidumbres; selecciona fragmentos literales y amplía el contexto cuando hay dudas. Ofrece búsqueda CPU independiente del hardware, con selección opcional por Qwen/Swift local. El resultado del banco congelado es 12/12 en recuperación de evidencia, con 90,72% menos tokens de evidencia usando Swift. **No hemos demostrado un ahorro equivalente en la cuota de un servicio en la nube.** La investigación permanece abierta a réplicas y mejoras.
 
 Licensed under MIT for the original NEXO-AI code. Citron-derived snippets retain the separate upstream MIT notice. See NOTICE.
+
+## Offline preflight (manual opt-in)
+
+Before opening a paid chat, run:
+```sh
+printf '%s' 'suma 7 y 12' | python nexo_preflight.py
+printf '%s' 'Explain the methodology' | python nexo_preflight.py --assistant claude --evidence docs/methodology.md
+```
+Exact local results need no assistant call. Other tasks produce a reviewable handoff for ChatGPT, Claude or Gemini; the assistant flag only labels the destination. Nothing is sent or stored, no model is launched, and sources are explicit. Review evidence for confidential content before manually sharing it. This is a CLI, not an interception of native chat UIs. See [100-case retrospective check](benchmarks/retrospective/) for results and limitations.
