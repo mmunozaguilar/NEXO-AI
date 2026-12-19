@@ -1,0 +1,717 @@
+[
+  {
+    "task": {
+      "type": "draft",
+      "op": "summarize",
+      "text": "Borrador de un manual de prueba."
+    },
+    "expected_route": "local_model_candidate",
+    "id": 1
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "warehouse",
+        "regions",
+        2
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "west",
+    "id": 2
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "div",
+      "values": [
+        "-9",
+        "6"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "-3/2",
+    "id": 3
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "add",
+      "values": [
+        "1e99",
+        "2"
+      ]
+    },
+    "expected_route": "review",
+    "id": 4
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "mul",
+      "values": [
+        "12",
+        "13"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "156",
+    "id": 5
+  },
+  {
+    "task": {
+      "type": "text_count",
+      "op": "lines",
+      "text": ""
+    },
+    "expected_route": "local",
+    "expected_result": 0,
+    "id": 6
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "warehouse",
+        "regions",
+        -1
+      ]
+    },
+    "expected_route": "review",
+    "id": 7
+  },
+  {
+    "task": {
+      "type": "request",
+      "text": "Genera y ejecuta un parche del servidor."
+    },
+    "expected_route": "review",
+    "id": 8
+  },
+  {
+    "task": {
+      "type": "text_count",
+      "op": "words",
+      "text": "uno dos tres"
+    },
+    "expected_route": "local",
+    "expected_result": 3,
+    "id": 9
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "add",
+      "values": [
+        "0.1",
+        "0.2"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "3/10",
+    "id": 10
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "1.3",
+        "2.1"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "-4/5",
+    "id": 11
+  },
+  {
+    "task": {
+      "type": "draft",
+      "op": "rewrite",
+      "text": "Reescribe este aviso de mantenimiento sintético."
+    },
+    "expected_route": "local_model_candidate",
+    "id": 12
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "add",
+      "values": [
+        "1",
+        "2"
+      ],
+      "execute": "shell"
+    },
+    "expected_route": "review",
+    "id": 13
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "add",
+      "values": [
+        "-3.5",
+        "4.25"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "3/4",
+    "id": 14
+  },
+  {
+    "task": {
+      "type": "text_count",
+      "op": "words",
+      "text": "café café té"
+    },
+    "expected_route": "local",
+    "expected_result": 3,
+    "id": 15
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "percent_reduction",
+      "values": [
+        "0",
+        "1"
+      ]
+    },
+    "expected_route": "review",
+    "id": 16
+  },
+  {
+    "task": {
+      "type": "request",
+      "text": "¿Cuál es la cuota de hoy?"
+    },
+    "expected_route": "review",
+    "id": 17
+  },
+  {
+    "task": {
+      "type": "text_count",
+      "op": "occurrences",
+      "text": "aaaa",
+      "needle": "aa"
+    },
+    "expected_route": "local",
+    "expected_result": 2,
+    "id": 18
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "mul",
+      "values": [
+        "0.05",
+        "0.6"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "3/100",
+    "id": 19
+  },
+  {
+    "task": {
+      "type": "request",
+      "text": "calculate 3 ** 4"
+    },
+    "expected_route": "review",
+    "id": 20
+  },
+  {
+    "task": {
+      "type": "request",
+      "text": "calcula 1,5 + 2"
+    },
+    "expected_route": "review",
+    "id": 21
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "limits",
+        "retry",
+        3
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": 43,
+    "id": 22
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "../secret.json",
+      "path": [
+        "key"
+      ]
+    },
+    "expected_route": "review",
+    "id": 23
+  },
+  {
+    "task": {
+      "type": "text_count",
+      "op": "lines",
+      "text": "a\n\nb"
+    },
+    "expected_route": "local",
+    "expected_result": 3,
+    "id": 24
+  },
+  {
+    "task": {
+      "type": "request",
+      "text": "calculate -2.5 * 8"
+    },
+    "expected_route": "local",
+    "expected_result": "-20",
+    "id": 25
+  },
+  {
+    "task": {
+      "type": "text_count",
+      "op": "occurrences",
+      "text": "Ana ana ANA",
+      "needle": "ana"
+    },
+    "expected_route": "local",
+    "expected_result": 1,
+    "id": 26
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "warehouse",
+        "reserve"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": 160,
+    "id": 27
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "add",
+      "values": [
+        true,
+        "2"
+      ]
+    },
+    "expected_route": "review",
+    "id": 28
+  },
+  {
+    "task": {
+      "type": "request",
+      "text": "¿Cómo debo cambiar mi tratamiento?"
+    },
+    "expected_route": "review",
+    "id": 29
+  },
+  {
+    "task": {
+      "type": "request",
+      "text": "Resume este documento y certifica que no omitiste riesgos."
+    },
+    "expected_route": "review",
+    "id": 30
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "percent_reduction",
+      "values": [
+        "80",
+        "100"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "-25",
+    "id": 31
+  },
+  {
+    "task": {
+      "type": "request",
+      "text": "calcula 1 / 0"
+    },
+    "expected_route": "review",
+    "id": 32
+  },
+  {
+    "task": {
+      "type": "draft",
+      "op": "translate",
+      "text": "Translate a fictional greeting into Spanish."
+    },
+    "expected_route": "local_model_candidate",
+    "id": 33
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "add",
+      "values": [
+        "17",
+        "25"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "42",
+    "id": 34
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "percent_reduction",
+      "values": [
+        "400",
+        "400"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "0",
+    "id": 35
+  },
+  {
+    "task": {
+      "type": "text_count",
+      "op": "words",
+      "text": ""
+    },
+    "expected_route": "local",
+    "expected_result": 0,
+    "id": 36
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "missing"
+      ]
+    },
+    "expected_route": "review",
+    "id": 37
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "mul",
+      "values": [
+        "-8",
+        "0.125"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "-1",
+    "id": 38
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "div",
+      "values": [
+        "2",
+        "0"
+      ]
+    },
+    "expected_route": "review",
+    "id": 39
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "warehouse",
+        "capacity"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": 2400,
+    "id": 40
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "percent_of",
+      "values": [
+        "0",
+        "40"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "0",
+    "id": 41
+  },
+  {
+    "task": {
+      "type": "text_count",
+      "op": "words",
+      "text": "  uno\t dos\n tres  "
+    },
+    "expected_route": "local",
+    "expected_result": 3,
+    "id": 42
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "percent_of",
+      "values": [
+        "2.5",
+        "80"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "2",
+    "id": 43
+  },
+  {
+    "task": {
+      "type": "text_count",
+      "op": "occurrences",
+      "text": "one two three",
+      "needle": "four"
+    },
+    "expected_route": "local",
+    "expected_result": 0,
+    "id": 44
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "warehouse",
+        "open"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": true,
+    "id": 45
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "warehouse"
+      ]
+    },
+    "expected_route": "review",
+    "id": 46
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "percent_of",
+      "values": [
+        "15",
+        "240"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "36",
+    "id": 47
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "add",
+      "values": [
+        "NaN",
+        "1"
+      ]
+    },
+    "expected_route": "review",
+    "id": 48
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "div",
+      "values": [
+        "1",
+        "3"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "1/3",
+    "id": 49
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "limits",
+        "enabled"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": false,
+    "id": 50
+  },
+  {
+    "task": {
+      "type": "text_count",
+      "op": "lines",
+      "text": "a\nb\n"
+    },
+    "expected_route": "local",
+    "expected_result": 2,
+    "id": 51
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "percent_reduction",
+      "values": [
+        "1000",
+        "390"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "61",
+    "id": 52
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "96",
+        "17"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "79",
+    "id": 53
+  },
+  {
+    "task": {
+      "type": "request",
+      "text": "calcula 22 + 17"
+    },
+    "expected_route": "local",
+    "expected_result": "39",
+    "id": 54
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "release",
+        "tag"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "v2.7",
+    "id": 55
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "limits",
+        "notice"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "read-only",
+    "id": 56
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "release",
+        "owner"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": null,
+    "id": 57
+  },
+  {
+    "task": {
+      "type": "request",
+      "text": "Revisa los riesgos de migrar una base de datos de producción."
+    },
+    "expected_route": "review",
+    "id": 58
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "div",
+      "values": [
+        "10",
+        "4"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "5/2",
+    "id": 59
+  },
+  {
+    "task": {
+      "type": "text_count",
+      "op": "occurrences",
+      "text": "abc",
+      "needle": ""
+    },
+    "expected_route": "review",
+    "id": 60
+  },
+  {
+    "task": {
+      "type": "request",
+      "text": "calcula 2 + 3 y envía el resultado por correo"
+    },
+    "expected_route": "review",
+    "id": 61
+  },
+  {
+    "task": {
+      "type": "arithmetic",
+      "op": "sub",
+      "values": [
+        "0",
+        "0"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": "0",
+    "id": 62
+  },
+  {
+    "task": {
+      "type": "json_lookup",
+      "file": "inventory.json",
+      "path": [
+        "release",
+        "rollback_minutes"
+      ]
+    },
+    "expected_route": "local",
+    "expected_result": 10,
+    "id": 63
+  }
+]

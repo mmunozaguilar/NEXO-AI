@@ -1,0 +1,27 @@
+{
+  "warehouse": {
+    "capacity": 2400,
+    "reserve": 160,
+    "open": true,
+    "regions": [
+      "north",
+      "south",
+      "west"
+    ]
+  },
+  "release": {
+    "tag": "v2.7",
+    "rollback_minutes": 10,
+    "owner": null
+  },
+  "limits": {
+    "retry": [
+      2,
+      7,
+      19,
+      43
+    ],
+    "notice": "read-only",
+    "enabled": false
+  }
+}
