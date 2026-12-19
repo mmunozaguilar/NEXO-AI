@@ -74,8 +74,17 @@ def report(db,agent=None):
         complete=len(done)==len(rows)
         def count(field):
             return sum(r[field] for r in done) if all(r[field] is not None for r in done) else None
+        local_accepted=sum(r["accepted"] for r in done if r["route"] in ("cpu","local-model") and r["billing"]=="offline")
+        durations=[max(0,(datetime.fromisoformat(r["finished"])-datetime.fromisoformat(r["started"])).total_seconds()) for r in done]
         out[arm]={"started":len(rows),"pending":len(rows)-len(done),"accepted":n,
-            "not_accepted":len(done)-n,"cloud_calls":count("cloud_calls"),
+            "not_accepted":len(done)-n,
+            "accepted_pct_closed":round(100*n/len(done),2) if done else None,
+            "offline_accepted":local_accepted,
+            "offline_accepted_pct_closed":round(100*local_accepted/len(done),2) if done else None,
+            "route_counts":{route:sum(r["route"]==route for r in done) for route in ("cpu","local-model","cloud","mixed","abandoned")},
+            "telemetry_coverage":{field:sum(r[field] is not None for r in done) for field in ("cloud_calls","corrections","billed_usd","energy_usd")},
+            "elapsed_to_closure_seconds":round(sum(durations),3) if done else None,
+            "cloud_calls":count("cloud_calls"),
             "corrections":count("corrections"),
             "reported_billed_usd":str(billed) if billed is not None else None,
             "reported_energy_usd":str(energy) if energy is not None else None,

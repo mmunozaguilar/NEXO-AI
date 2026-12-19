@@ -37,3 +37,15 @@ class Ledger(unittest.TestCase):
         self.assertIsNone(a["corrections"])
         self.assertEqual(report(self.db,"claude")["arms"]["routed"]["accepted"],1)
         self.assertEqual(report(self.db)["arms"]["routed"]["accepted"],1)
+    def test_coverage_and_quality(self):
+        finish(self.db,start(self.db,"routed"),"cpu",True,0,0,"offline")
+        finish(self.db,start(self.db,"routed"),"cloud",False,None,2,"subscription")
+        start(self.db,"routed")
+        r=report(self.db)["arms"]["routed"]
+        self.assertEqual(r["offline_accepted"],1)
+        self.assertEqual(r["offline_accepted_pct_closed"],50)
+        self.assertEqual(r["accepted_pct_closed"],50)
+        self.assertEqual(r["pending"],1)
+        self.assertEqual(r["telemetry_coverage"],{"cloud_calls":1,"corrections":2,"billed_usd":1,"energy_usd":0})
+        self.assertIsNone(r["reported_billed_per_accepted"])
+        self.assertGreaterEqual(r["elapsed_to_closure_seconds"],0)
