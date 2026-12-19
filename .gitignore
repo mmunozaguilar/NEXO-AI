@@ -9,3 +9,7 @@ __pycache__/
 *.log
 *.pem
 *.key
+
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm

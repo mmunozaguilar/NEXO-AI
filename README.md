@@ -2,6 +2,12 @@
 
 Local, extractive context reduction for AI-assisted technical research. NEXO selects relevant source fragments before sending evidence to an assistant; an optional local language model can propose a smaller set of fragment indices. It does not modify model weights.
 
+## Update v0.3: resolve before the cloud
+
+A conservative pre-cloud router, opt-in exact memory and metered-cost reconciler are included. In the frozen 63-case synthetic contract, **40 exact local resolutions, 20 review decisions and 3 draft candidates were routed correctly (63/63)**, without any model or cloud requests. Repeating the bank achieved 40 verified cache hits. This is not a dollar-savings or general model-quality claim.
+
+See [router, memory and real cost accounting](docs/router.md), [benchmark](benchmarks/router/README.md), and `nexo_route.py`. The MCP server also exposes the deterministic router.
+
 ## Update v0.2: adaptive retrieval
 
 A new frozen synthetic benchmark (100 questions, 16 source documents) achieved **100/100 evidence checks with 61.08% fewer evidence tokens** (927,500 → 361,006). Ambiguous scope keeps the entire corpus; this happened in 37/100 cases. The historical lexical selector retained 57/100 on this more challenging benchmark. See [results, sparse baselines and limitations](benchmarks/v2/README.md). The earlier 12-case result below remains valid for its own corpus.
