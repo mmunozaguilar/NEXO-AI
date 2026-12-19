@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent/"NEXO"))
 import adaptive
 import router
+import progressive
 
 SUPPORTED={"2024-11-05","2025-03-26","2025-06-18","2025-11-25"}
 TOOL={
@@ -19,6 +20,13 @@ TOOL={
 ROUTE_TOOL={
  "name":"nexo_route",
  "description":"Resolve only exact deterministic tasks; return review or local-model candidate for everything else. No model or cloud calls. Allowed types: arithmetic, text_count, json_lookup, request, draft. JSON lookup is restricted to operator-allowlisted JSON files.",
+ "inputSchema":{"type":"object","properties":{"task":{"type":"object"}},"required":["task"],"additionalProperties":False},
+ "annotations":{"readOnlyHint":True,"destructiveHint":False,"openWorldHint":False}
+}
+
+PROGRESSIVE_TOOL={
+ "name":"nexo_progressive",
+ "description":"Resolve verified equivalent arithmetic locally, else report a conservative progressive plan. This MCP tool does not invoke models or cloud services.",
  "inputSchema":{"type":"object","properties":{"task":{"type":"object"}},"required":["task"],"additionalProperties":False},
  "annotations":{"readOnlyHint":True,"destructiveHint":False,"openWorldHint":False}
 }
@@ -43,15 +51,15 @@ def dispatch(req,root,paths,max_bytes,router_paths=()):
         requested=p.get("protocolVersion")
         v=requested if requested in SUPPORTED else "2025-11-25"
         return ok(id,{"protocolVersion":v,"capabilities":{"tools":{"listChanged":False}},
-                      "serverInfo":{"name":"nexo-ai","version":"0.3.0"}})
+                      "serverInfo":{"name":"nexo-ai","version":"0.4.0"}})
     if method=="ping": return ok(id,{})
-    if method=="tools/list": return ok(id,{"tools":[TOOL,ROUTE_TOOL]})
+    if method=="tools/list": return ok(id,{"tools":[TOOL,ROUTE_TOOL,PROGRESSIVE_TOOL]})
     if method!="tools/call": return error(id,-32601,"Method not found")
-    if p.get("name")=="nexo_route":
+    if p.get("name") in ("nexo_route","nexo_progressive"):
         args=p.get("arguments",{})
         if not isinstance(args,dict) or set(args)!={"task"} or not isinstance(args["task"],dict):
             return error(id,-32602,"Invalid task")
-        result=router.route(args["task"],root,router_paths)
+        result=(progressive.cascade(args["task"],root,router_paths) if p["name"]=="nexo_progressive" else router.route(args["task"],root,router_paths))
         body=json.dumps(result,ensure_ascii=False)
         if len(body.encode())>max_bytes:
             return ok(id,tool_error("Result exceeds output cap; no silent truncation."))

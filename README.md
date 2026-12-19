@@ -2,6 +2,10 @@
 
 Local, extractive context reduction for AI-assisted technical research. NEXO selects relevant source fragments before sending evidence to an assistant; an optional local language model can propose a smaller set of fragment indices. It does not modify model weights.
 
+## Update v0.4: progressive local-first operation
+
+CPU-first, optional local draft candidates (Swift → Original), verified arithmetic-equivalence memory, acknowledged incremental context, explicit per-task budgets and feedback that only escalates away from unreliable stages. Frozen checks: 12/12 equivalent pairs, 6/6 distinct cases without false hits, 10/10 safe abstentions and 5/5 simulated cascades. One edited file reduced the six-document transport packet by 85.77% (83.04% including acknowledgment), with exact reconstruction. No live local-model quality or cloud-billing claims. See [usage and validation](docs/progressive.md).
+
 ## Update v0.3: resolve before the cloud
 
 A conservative pre-cloud router, opt-in exact memory and metered-cost reconciler are included. In the frozen 63-case synthetic contract, **40 exact local resolutions, 20 review decisions and 3 draft candidates were routed correctly (63/63)**, without any model or cloud requests. Repeating the bank achieved 40 verified cache hits. This is not a dollar-savings or general model-quality claim.

@@ -1,4 +1,4 @@
-# NEXO-AI MCP (experimental v0.3, stdio)
+# NEXO-AI MCP (experimental v0.4, stdio)
 
 The read-only server supports the legacy MCP initialize/initialized, tools/list, tools/call and ping flow (2024-11-05 through 2025-11-25 negotiated versions). Newer protocol revisions or specific desktop clients are not certified. See [MCP tools specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools).
 
@@ -23,4 +23,6 @@ On Windows substitute the appropriate Python executable and absolute paths. For 
 
 Use `nexo_context` with question and optional mode adaptive/full. The tool is read-only, returns sources and a route; the connected assistant may send the result to its own service, so do not approve sensitive documents for a cloud client. No network requests are initiated by the server. No automatic client installation or account changes.
 
-Protocol tests exercise negotiation, tool listing, call, invalid parameters, path rejection and output cap. Real-client interop is still to be validated. The standalone CLI supports CPU adaptive mode without configuration. The v0.3 server also exposes `nexo_route` to resolve exact deterministic tasks; see [router documentation](router.md).
+Protocol tests exercise negotiation, tool listing, call, invalid parameters, path rejection and output cap. Real-client interop is still to be validated. The standalone CLI supports CPU adaptive mode without configuration. The server also exposes `nexo_route` to resolve exact deterministic tasks; see [router documentation](router.md).
+
+The v0.4 tool `nexo_progressive` performs CPU equivalence routing and suggests a next stage, but does not launch or invoke a model. For explicit local-backend usage see [progressive documentation](progressive.md).

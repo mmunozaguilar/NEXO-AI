@@ -122,6 +122,7 @@ def cascade(task,root=".",allowed=(),memory=None,backends=None,verify=None,budge
             else:entry["status"]="rejected"
         except Exception as e:
             entry["error_type"]=type(e).__name__
+            out["unknown_output_usage"]+=1
         out["attempts"].append(entry)
     out["route"]="review"
     out["next_action"]="operator review; no automatic paid request"
